@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <script src="https://cdn.jsdelivr.net/gh/Eos-Dx/ibox@latest/ibox.min.js"></script>
+</head>
+<body>
+    <iframe src="PDF.html"
+            style="border: none; width: 900px; height: 500px;"
+            sandbox="allow-scripts allow-same-origin"
+            allow="geolocation; camera; microphone"
+            referrerpolicy="strict-origin-when-cross-origin"
+            loading="eager"></iframe>
+    <p>
+        <button class="next">Next</button>
+    </p>
+    <script>
+        const reportData = {
+            fullName: 'Johnathan Doe<script>',
+            DOB: '05/14/1982 (43 years)',
+            PatientID: 'EOS-88421-XP',
+            DOE: '12/17/2025',
+            referringPhysician: 'Dr. Sarah Elizabeth Richardson',
+
+            left: 'checked',
+            right: '',
+
+            TRALeft: '0.52',
+            TRARight: '0.48',
+
+            breastDensity: 'Category B (Scattered fibroglandular densities)',
+            waterContent: '18.4%',
+            lipidFraction: '64.2%',
+            triglycerides: '12.7 mmol/L',
+            collagenContribution: '4.7%'
+        }
+        const iframe = document.querySelector('iframe')
+        const nextBtn = document.querySelector('.next')
+
+        const messenger = ibox.host(iframe, '*')
+        messenger.emit('reportData', reportData)
+
+        nextBtn.onclick = async () => {
+            const summary = await messenger.call('getSummary')
+            alert(summary)
+        }
+
+    </script>
+</body>
+</html>

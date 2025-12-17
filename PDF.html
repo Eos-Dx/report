@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap" rel="stylesheet">
+    <title>EosDx - Tissue Structure Assessment Report</title>
+    <script src="https://cdn.jsdelivr.net/gh/Eos-Dx/ibox@latest/ibox.min.js"></script>
+    <script src="report.js" type="module"></script>
+    <style>
+      /* LETTER - 8.5 × 11 inches */
+
+      @media print {
+        * {
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
+          color-adjust: exact !important;
+        }
+      }
+
+      @page {
+        size: letter;
+        margin: 1in 0.75in;
+      }
+
+      html {
+        &::-webkit-scrollbar {
+          width: 6px;
+        }
+
+        &::-webkit-scrollbar-track {
+          background: transparent;
+        }
+
+        &::-webkit-scrollbar-thumb {
+          background: #949494;
+          border-radius: 0;
+        }
+      }
+
+      body {
+        font-family: "Nunito Sans", 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        font-size: 11pt;
+        line-height: 1.5;
+        margin: 0;
+        padding: 0;
+        background-color: #ffffff;
+        width: 8.5in;
+        min-height: 11in;
+
+      }
+
+      .page-container {
+        width: 100%;
+        min-height: 11in;
+        margin: 0 auto;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 0.4in;
+        padding-bottom: 0.2in;
+        page-break-after: avoid;
+        break-after: avoid;
+      }
+
+      .logo-container {
+        flex: 0 0 auto;
+      }
+
+      .logo {
+        width: 1.75in;
+        height: 0.7in;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 12pt;
+        border-radius: 0.1in;
+        padding: 0.2in;
+      }
+      .logo img {
+        width: 100%;
+        height: auto;
+      }
+
+      .title-container {
+        flex: 1;
+        text-align: center;
+        margin-left: 0.3in;
+      }
+
+      .main-title {
+        font-size: 18pt;
+        margin: 0 0 0.1in 0;
+        color: #2c3e50;
+        font-weight: 600;
+        letter-spacing: 0.5pt;
+      }
+
+      .subtitle {
+        font-size: 10pt;
+        margin: 0;
+        color: #7f8c8d;
+        font-style: italic;
+      }
+
+      .content-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.25in;
+      }
+
+      .section {
+        background: white;
+        padding: 0.2in;
+        border: 0.75pt solid #85a7c0a3;
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+
+      .section-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 0.15in;
+        padding-bottom: 0.1in;
+      }
+
+      .section-number {
+        background: #949494;
+        color: white;
+        width: 0.28in;
+        height: 0.28in;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        margin-right: 0.15in;
+      }
+
+      .section-title {
+        font-size: 13pt;
+        margin: 0;
+        color: #2c3e50;
+        font-weight: 600;
+      }
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.12in 0.2in;
+      }
+
+      .form-field {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .form-label {
+        font-weight: 500;
+        margin-bottom: 0.04in;
+        color: #34495e;
+        font-size: 10pt;
+      }
+
+      .form-input {
+        border: none;
+        border-bottom: 0.75pt solid #85a7c0a3;
+        padding: 0.08in 0;
+        font-size: 11pt;
+        background: transparent;
+      }
+
+      .checkbox-group {
+        display: flex;
+        gap: 0.15in;
+        margin-top: 0.04in;
+      }
+
+      .checkbox-item {
+        display: flex;
+        align-items: center;
+        gap: 0.04in;
+      }
+
+      .score-display {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.08in;
+        margin: 0.08in 0;
+      }
+
+      .score-value {
+        padding: 0.08in 0.15in;
+        border-radius: 0.08in;
+        font-weight: bold;
+        color: #2c3e50;
+        min-width: 0.6in;
+        text-align: center;
+        font-weight: bold;
+      }
+
+      .recommendation-cards {
+        display: grid;
+        gap: 0.12in;
+        margin-top: 0.12in;
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+
+      .recommendation-card {
+        padding: 0.15in;
+        border-left: 0.12in solid;
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+
+      .card-low {
+        border-left-color: #31b544;
+      }
+
+      .card-medium {
+        border-left-color: #ffd202;
+      }
+
+      .card-high {
+        border-left-color: #f63b3b;
+      }
+
+      .table-container {
+        overflow: hidden;
+        border: 0.75pt solid #85a7c0a3;
+        margin: 0.12in 0;
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+
+      .composition-table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+
+      .composition-table tr {
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+      .composition-table thead tr {
+        background: #609be0;
+      }
+
+      .composition-table th {
+
+        color: white;
+        padding: 0.12in;
+        text-align: left;
+        font-weight: 500;
+        font-size: 10pt;
+      }
+
+      .composition-table td {
+        padding: 0.12in;
+        border-bottom: 0.5pt solid #ecf0f1;
+      }
+
+      .composition-table tr:nth-child(even) {
+        background: #f8f9fa;
+      }
+
+      .summary-box {
+        background: #f8f9fa;
+        padding: 0.15in;
+        border-radius: 0.12in;
+        margin: 0.15in 0;
+      }
+      .summary-text {
+        text-transform: uppercase;
+        min-height: 2em;
+      }
+
+      .disclaimer {
+        margin-top: 0.3in;
+        padding: 0.15in;
+        background: #f8f9fa;
+        outline: 1px solid #85a7c0a3;
+        font-size: 9pt;
+        color: #7f8c8d;
+        page-break-before: avoid;
+        break-before: avoid;
+      }
+
+      @media print {
+        body {
+          width: 8.5in;
+          height: 11in;
+          margin: 0;
+        }
+
+        .page-container {
+          height: 11in;
+        }
+      }
+    </style>
+</head>
+<body>
+<div class="page-container">
+    <div class="header">
+        <div class="logo-container">
+            <div class="logo"><img src="./eoslogoorange.webp" alt="EosDx Logo"></div>
+        </div>
+        <div class="title-container">
+            <h1 class="main-title">Tissue Structure Assessment Report</h1>
+            <p class="subtitle">Non-invasive X-ray Diffraction analysis (Human-1 XRD machine)</p>
+        </div>
+    </div>
+
+    <div class="content-grid">
+        <div class="section">
+            <div class="section-header">
+                <div class="section-number">1</div>
+                <h2 class="section-title">Patient Personal Information</h2>
+            </div>
+            <div class="form-grid">
+                <div class="form-field">
+                    <label class="form-label">Full Name</label>
+                    <div class="form-input">#fullName</div>
+                </div>
+                <div class="form-field">
+                    <label class="form-label">Date of Birth / Age</label>
+                    <div class="form-input">#DOB</div>
+                </div>
+                <div class="form-field">
+                    <label class="form-label">Patient ID</label>
+                    <div class="form-input">#PatientID</div>
+                </div>
+                <div class="form-field">
+                    <label class="form-label">Date of Examination</label>
+                    <div class="form-input">#DOE</div>
+                </div>
+                <div class="form-field">
+                    <label class="form-label">Referring Physician</label>
+                    <div class="form-input">#referringPhysician</div>
+                </div>
+                <div class="form-field">
+                    <label class="form-label">Breast Examined</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-item">
+                            <input type="checkbox" #left> Left
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" #right> Right
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header">
+                <div class="section-number">2</div>
+                <h2 class="section-title">Tissue Risk Assessment (TRA)</h2>
+            </div>
+            <div class="score-display">
+                <strong>TRA Left:</strong>
+                <div class="score-value">#TRALeft %</div>
+            </div>
+            <div class="score-display">
+                <strong>TRA Right:</strong>
+                <div class="score-value">#TRARight %</div>
+            </div>
+            <div class="interpretation">
+                <p><strong>Interpretation Guidelines and Clinical Recommendations:</strong></p>
+                <div class="recommendation-cards">
+                    <div class="recommendation-card card-low">
+                        <strong>TRA < 25%:</strong><br>
+                        Findings do not indicate malignant-like patterns. A biopsy is generally not recommended unless other clinical concerns exist.
+                    </div>
+                    <div class="recommendation-card card-medium">
+                        <strong>TRA 25–49%:</strong><br>
+                        Tissue displays suspicious or heterogeneous structural features. Consider additional imaging or short-interval follow-up.
+                    </div>
+                    <div class="recommendation-card card-high">
+                        <strong>TRA 50–100%:</strong><br>
+                        Strong structural similarity to malignant tissues. A biopsy is recommended.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header">
+                <div class="section-number">3</div>
+                <h2 class="section-title">Tissue Composition Analysis</h2>
+            </div>
+
+            <div class="table-container">
+                <table class="composition-table">
+                    <thead>
+                    <tr>
+                        <th>Parameter</th>
+                        <th>Value</th>
+                        <th>Interpretation</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td><strong>Breast Density</strong></td>
+                        <td>#breastDensity</td>
+                        <td>Low</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Water Content</strong></td>
+                        <td>#waterContent</td>
+                        <td>Moderate</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Lipid Fraction</strong></td>
+                        <td>#lipidFraction</td>
+                        <td>High</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Triglycerides</strong></td>
+                        <td>#triglycerides</td>
+                        <td>Low</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Collagen Contribution</strong></td>
+                        <td>#collagenContribution</td>
+                        <td>Moderate</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="summary-box">
+                <p><strong>Summary:</strong></p>
+                <p class="summary-text"></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="disclaimer">
+        <p><strong>Medical Disclaimer</strong></p>
+        <p>This report provides supplementary structural and compositional information derived from X-ray diffraction measurements. It is not a standalone diagnostic tool. Final clinical decisions, including biopsy recommendations, must be made by the treating physician, considering all available clinical and radiological findings.</p>
+    </div>
+</div>
+</body>
+</html>
