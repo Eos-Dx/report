@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap" rel="stylesheet">
     <title>EosDx - Tissue Structure Assessment Report</title>
-    <script src="https://cdn.jsdelivr.net/gh/Eos-Dx/ibox@latest/ibox.min.js"></script>
+<!--    <script src="https://cdn.jsdelivr.net/gh/Eos-Dx/ibox@latest/ibox.min.js"></script>-->
+    <script src="./ibox.js"></script>
     <script src="report.js" type="module"></script>
     <style>
       /* LETTER - 8.5 × 11 inches */
@@ -47,7 +48,6 @@
         background-color: #ffffff;
         width: 8.5in;
         min-height: 11in;
-
       }
 
       .page-container {
@@ -186,6 +186,9 @@
         display: flex;
         align-items: center;
         gap: 0.04in;
+          span {
+              font-size: 20px;
+          }
       }
 
       .score-display {
@@ -282,8 +285,26 @@
       }
       .summary-text {
         text-transform: uppercase;
-        min-height: 2em;
+        min-height: 2lh;
       }
+      [contenteditable] {
+          outline: 0.75pt solid #85a7c0a3;
+      }
+      [contenteditable][data-placeholder]:before {
+          text-transform: none;
+          font-style: italic;
+          color: #888;
+          cursor: text;
+      }
+      [contenteditable][data-placeholder]:empty:not(:focus)::before {
+          content: attr(data-placeholder);
+      }
+
+      [contenteditable][data-placeholder]:empty:focus::before {
+          content: attr(data-placeholder);
+          opacity: .5;
+      }
+
 
       .disclaimer {
         margin-top: 0.3in;
@@ -352,10 +373,10 @@
                     <label class="form-label">Breast Examined</label>
                     <div class="checkbox-group">
                         <label class="checkbox-item">
-                            <input type="checkbox" #left> Left
+                            <span>#left</span> Left
                         </label>
                         <label class="checkbox-item">
-                            <input type="checkbox" #right> Right
+                            <span>#right</span> Right
                         </label>
                     </div>
                 </div>

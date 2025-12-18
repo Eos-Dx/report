@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <title>Title</title>
-    <script src="https://cdn.jsdelivr.net/gh/Eos-Dx/ibox@latest/ibox.min.js"></script>
+<!--    <script src="https://cdn.jsdelivr.net/gh/Eos-Dx/ibox@latest/ibox.min.js"></script>-->
+    <script src="ibox.js"></script>
 </head>
 <body>
     <iframe src="PDF.html"
@@ -15,7 +16,7 @@
     <p>
         <button class="next">Next</button>
     </p>
-    <script>
+    <script type="module">
         const reportData = {
             fullName: 'Johnathan Doe<script>',
             DOB: '05/14/1982 (43 years)',
@@ -23,8 +24,8 @@
             DOE: '12/17/2025',
             referringPhysician: 'Dr. Sarah Elizabeth Richardson',
 
-            left: 'checked',
-            right: '',
+            left: '☑',
+            right: '☐',
 
             TRALeft: '0.52',
             TRARight: '0.48',
@@ -37,14 +38,17 @@
         }
         const iframe = document.querySelector('iframe')
         const nextBtn = document.querySelector('.next')
+        nextBtn.disabled = true
+        let summaryText = ''
 
-        const messenger = ibox.host(iframe, '*')
+        const messenger = await ibox.host(iframe, '*')
         messenger.emit('reportData', reportData)
+        messenger.on('input', (text) => {
+            summaryText = text
+            nextBtn.disabled = !text
+        })
 
-        nextBtn.onclick = async () => {
-            const summary = await messenger.call('getSummary')
-            alert(summary)
-        }
+        nextBtn.onclick = async () => alert(summaryText)
 
     </script>
 </body>

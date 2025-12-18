@@ -18,22 +18,23 @@ function updateReport(data) {
             }
         } else if (node.nodeType === Node.ELEMENT_NODE) {
             for (let child of node.childNodes) {
-                walkNode(child);
+                walkNode(child)
             }
         }
     }
     walkNode(document.body)
 }
 let summaryElement
+document.body.style.opacity = 0
 const messenger = await window.ibox.client('*')
 
 messenger.on('reportData', (data) => {
+
     updateReport(data)
+    document.body.style.opacity = 1
     summaryElement = document.querySelector('.summary-text')
     summaryElement.setAttribute('contenteditable', 'true')
-})
-
-messenger.on('getSummary', () => {
-    return summaryElement.textContent.trim()
+    summaryElement.dataset.placeholder = 'Enter summary'
+    summaryElement.oninput = (e) => messenger.emit('input', summaryElement.textContent.trim())
 })
 
