@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap" rel="stylesheet">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap"
+      rel="stylesheet"
+    />
     <title>EosDx - Tissue Structure Assessment Report</title>
-<!--    <script src="https://cdn.jsdelivr.net/gh/Eos-Dx/ibox@latest/ibox.min.js"></script>-->
-    <script src="./ibox.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/Eos-Dx/ibox@latest/ibox.min.js"></script>
+    <!--    <script src="./ibox.js"></script>-->
     <script src="report.js" type="module"></script>
     <style>
       /* LETTER - 8.5 × 11 inches */
@@ -40,7 +43,8 @@
       }
 
       body {
-        font-family: "Nunito Sans", 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        font-family: "Nunito Sans", "Segoe UI", Tahoma, Geneva, Verdana,
+          sans-serif;
         font-size: 11pt;
         line-height: 1.5;
         margin: 0;
@@ -186,9 +190,9 @@
         display: flex;
         align-items: center;
         gap: 0.04in;
-          span {
-              font-size: 20px;
-          }
+        span {
+          font-size: 20px;
+        }
       }
 
       .score-display {
@@ -260,7 +264,6 @@
       }
 
       .composition-table th {
-
         color: white;
         padding: 0.12in;
         text-align: left;
@@ -288,23 +291,22 @@
         min-height: 2lh;
       }
       [contenteditable] {
-          outline: 0.75pt solid #85a7c0a3;
+        outline: 0.75pt solid #85a7c0a3;
       }
       [contenteditable][data-placeholder]:before {
-          text-transform: none;
-          font-style: italic;
-          color: #888;
-          cursor: text;
+        text-transform: none;
+        font-style: italic;
+        color: #888;
+        cursor: text;
       }
       [contenteditable][data-placeholder]:empty:not(:focus)::before {
-          content: attr(data-placeholder);
+        content: attr(data-placeholder);
       }
 
       [contenteditable][data-placeholder]:empty:focus::before {
-          content: attr(data-placeholder);
-          opacity: .5;
+        content: attr(data-placeholder);
+        opacity: 0.5;
       }
-
 
       .disclaimer {
         margin-top: 0.3in;
@@ -329,147 +331,160 @@
         }
       }
     </style>
-</head>
-<body>
-<div class="page-container">
-    <div class="header">
+  </head>
+  <body>
+    <div class="page-container">
+      <div class="header">
         <div class="logo-container">
-            <div class="logo"><img src="./eoslogoorange.webp" alt="EosDx Logo"></div>
+          <div class="logo">
+            <img src="./eoslogoorange.webp" alt="EosDx Logo" />
+          </div>
         </div>
         <div class="title-container">
-            <h1 class="main-title">Tissue Structure Assessment Report</h1>
-            <p class="subtitle">Non-invasive X-ray Diffraction analysis (Human-1 XRD machine)</p>
+          <h1 class="main-title">Tissue Structure Assessment Report</h1>
+          <p class="subtitle">
+            Non-invasive X-ray Diffraction analysis (Human-1 XRD machine)
+          </p>
         </div>
-    </div>
+      </div>
 
-    <div class="content-grid">
+      <div class="content-grid">
         <div class="section">
-            <div class="section-header">
-                <div class="section-number">1</div>
-                <h2 class="section-title">Patient Personal Information</h2>
+          <div class="section-header">
+            <div class="section-number">1</div>
+            <h2 class="section-title">Patient Personal Information</h2>
+          </div>
+          <div class="form-grid">
+            <div class="form-field">
+              <label class="form-label">Full Name</label>
+              <div class="form-input">#fullName</div>
             </div>
-            <div class="form-grid">
-                <div class="form-field">
-                    <label class="form-label">Full Name</label>
-                    <div class="form-input">#fullName</div>
-                </div>
-                <div class="form-field">
-                    <label class="form-label">Date of Birth / Age</label>
-                    <div class="form-input">#DOB</div>
-                </div>
-                <div class="form-field">
-                    <label class="form-label">Patient ID</label>
-                    <div class="form-input">#PatientID</div>
-                </div>
-                <div class="form-field">
-                    <label class="form-label">Date of Examination</label>
-                    <div class="form-input">#DOE</div>
-                </div>
-                <div class="form-field">
-                    <label class="form-label">Referring Physician</label>
-                    <div class="form-input">#referringPhysician</div>
-                </div>
-                <div class="form-field">
-                    <label class="form-label">Breast Examined</label>
-                    <div class="checkbox-group">
-                        <label class="checkbox-item">
-                            <span>#left</span> Left
-                        </label>
-                        <label class="checkbox-item">
-                            <span>#right</span> Right
-                        </label>
-                    </div>
-                </div>
+            <div class="form-field">
+              <label class="form-label">Date of Birth / Age</label>
+              <div class="form-input">#DOB</div>
             </div>
+            <div class="form-field">
+              <label class="form-label">Patient ID</label>
+              <div class="form-input">#PatientID</div>
+            </div>
+            <div class="form-field">
+              <label class="form-label">Date of Examination</label>
+              <div class="form-input">#DOE</div>
+            </div>
+            <div class="form-field">
+              <label class="form-label">Referring Physician</label>
+              <div class="form-input">#referringPhysician</div>
+            </div>
+            <div class="form-field">
+              <label class="form-label">Breast Examined</label>
+              <div class="checkbox-group">
+                <label class="checkbox-item"> <span>#left</span> Left </label>
+                <label class="checkbox-item"> <span>#right</span> Right </label>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div class="section">
-            <div class="section-header">
-                <div class="section-number">2</div>
-                <h2 class="section-title">Tissue Risk Assessment (TRA)</h2>
+          <div class="section-header">
+            <div class="section-number">2</div>
+            <h2 class="section-title">Tissue Risk Assessment (TRA)</h2>
+          </div>
+          <div class="score-display">
+            <strong>TRA Left:</strong>
+            <div class="score-value">#TRALeft %</div>
+          </div>
+          <div class="score-display">
+            <strong>TRA Right:</strong>
+            <div class="score-value">#TRARight %</div>
+          </div>
+          <div class="interpretation">
+            <p>
+              <strong
+                >Interpretation Guidelines and Clinical Recommendations:</strong
+              >
+            </p>
+            <div class="recommendation-cards">
+              <div class="recommendation-card card-low">
+                <strong>TRA < 25%:</strong><br />
+                Findings do not indicate malignant-like patterns. A biopsy is
+                generally not recommended unless other clinical concerns exist.
+              </div>
+              <div class="recommendation-card card-medium">
+                <strong>TRA 25–49%:</strong><br />
+                Tissue displays suspicious or heterogeneous structural features.
+                Consider additional imaging or short-interval follow-up.
+              </div>
+              <div class="recommendation-card card-high">
+                <strong>TRA 50–100%:</strong><br />
+                Strong structural similarity to malignant tissues. A biopsy is
+                recommended.
+              </div>
             </div>
-            <div class="score-display">
-                <strong>TRA Left:</strong>
-                <div class="score-value">#TRALeft %</div>
-            </div>
-            <div class="score-display">
-                <strong>TRA Right:</strong>
-                <div class="score-value">#TRARight %</div>
-            </div>
-            <div class="interpretation">
-                <p><strong>Interpretation Guidelines and Clinical Recommendations:</strong></p>
-                <div class="recommendation-cards">
-                    <div class="recommendation-card card-low">
-                        <strong>TRA < 25%:</strong><br>
-                        Findings do not indicate malignant-like patterns. A biopsy is generally not recommended unless other clinical concerns exist.
-                    </div>
-                    <div class="recommendation-card card-medium">
-                        <strong>TRA 25–49%:</strong><br>
-                        Tissue displays suspicious or heterogeneous structural features. Consider additional imaging or short-interval follow-up.
-                    </div>
-                    <div class="recommendation-card card-high">
-                        <strong>TRA 50–100%:</strong><br>
-                        Strong structural similarity to malignant tissues. A biopsy is recommended.
-                    </div>
-                </div>
-            </div>
+          </div>
         </div>
 
         <div class="section">
-            <div class="section-header">
-                <div class="section-number">3</div>
-                <h2 class="section-title">Tissue Composition Analysis</h2>
-            </div>
+          <div class="section-header">
+            <div class="section-number">3</div>
+            <h2 class="section-title">Tissue Composition Analysis</h2>
+          </div>
 
-            <div class="table-container">
-                <table class="composition-table">
-                    <thead>
-                    <tr>
-                        <th>Parameter</th>
-                        <th>Value</th>
-                        <th>Interpretation</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    <tr>
-                        <td><strong>Breast Density</strong></td>
-                        <td>#breastDensity</td>
-                        <td>Low</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Water Content</strong></td>
-                        <td>#waterContent</td>
-                        <td>Moderate</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Lipid Fraction</strong></td>
-                        <td>#lipidFraction</td>
-                        <td>High</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Triglycerides</strong></td>
-                        <td>#triglycerides</td>
-                        <td>Low</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Collagen Contribution</strong></td>
-                        <td>#collagenContribution</td>
-                        <td>Moderate</td>
-                    </tr>
-                    </tbody>
-                </table>
-            </div>
-            <div class="summary-box">
-                <p><strong>Summary:</strong></p>
-                <p class="summary-text"></p>
-            </div>
+          <div class="table-container">
+            <table class="composition-table">
+              <thead>
+                <tr>
+                  <th>Parameter</th>
+                  <th>Value</th>
+                  <th>Interpretation</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Breast Density</strong></td>
+                  <td>#breastDensity</td>
+                  <td>Low</td>
+                </tr>
+                <tr>
+                  <td><strong>Water Content</strong></td>
+                  <td>#waterContent</td>
+                  <td>Moderate</td>
+                </tr>
+                <tr>
+                  <td><strong>Lipid Fraction</strong></td>
+                  <td>#lipidFraction</td>
+                  <td>High</td>
+                </tr>
+                <tr>
+                  <td><strong>Triglycerides</strong></td>
+                  <td>#triglycerides</td>
+                  <td>Low</td>
+                </tr>
+                <tr>
+                  <td><strong>Collagen Contribution</strong></td>
+                  <td>#collagenContribution</td>
+                  <td>Moderate</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="summary-box">
+            <p><strong>Summary:</strong></p>
+            <p class="summary-text"></p>
+          </div>
         </div>
-    </div>
+      </div>
 
-    <div class="disclaimer">
+      <div class="disclaimer">
         <p><strong>Medical Disclaimer</strong></p>
-        <p>This report provides supplementary structural and compositional information derived from X-ray diffraction measurements. It is not a standalone diagnostic tool. Final clinical decisions, including biopsy recommendations, must be made by the treating physician, considering all available clinical and radiological findings.</p>
+        <p>
+          This report provides supplementary structural and compositional
+          information derived from X-ray diffraction measurements. It is not a
+          standalone diagnostic tool. Final clinical decisions, including biopsy
+          recommendations, must be made by the treating physician, considering
+          all available clinical and radiological findings.
+        </p>
+      </div>
     </div>
-</div>
-</body>
+  </body>
 </html>
