@@ -24,7 +24,7 @@ function updateReport(data) {
     }
     walkNode(document.body)
 }
-if (!window.ibox) {
+if (window.ibox) {
     let summaryElement
     document.body.style.opacity = 0
     const messenger = await window.ibox.client('*')
