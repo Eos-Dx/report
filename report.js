@@ -24,17 +24,19 @@ function updateReport(data) {
     }
     walkNode(document.body)
 }
-let summaryElement
-document.body.style.opacity = 0
-const messenger = await window.ibox.client('*')
+if (!window.ibox) {
+    let summaryElement
+    document.body.style.opacity = 0
+    const messenger = await window.ibox.client('*')
 
-messenger.on('reportData', (data) => {
+    messenger.on('reportData', (data) => {
 
-    updateReport(data)
-    document.body.style.opacity = 1
-    summaryElement = document.querySelector('.summary-text')
-    summaryElement.setAttribute('contenteditable', 'true')
-    summaryElement.dataset.placeholder = 'Enter summary'
-    summaryElement.oninput = (e) => messenger.emit('input', summaryElement.textContent.trim())
-})
+        updateReport(data)
+        document.body.style.opacity = 1
+        summaryElement = document.querySelector('.summary-text')
+        summaryElement.setAttribute('contenteditable', 'true')
+        summaryElement.dataset.placeholder = 'Enter summary'
+        summaryElement.oninput = (e) => messenger.emit('input', summaryElement.textContent.trim())
+    })
+}
 
